@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@android:color/white"
+    tools:context=".MainActivity"
+    android:id="@+id/main">
+
+    <!-- Calculator Display -->
+    <TextView
+        android:id="@+id/workingsTV"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_margin="16dp"
+        android:gravity="end"
+        android:padding="12dp"
+        android:text="0"
+        android:textSize="32sp"
+        android:textColor="@android:color/black"
+        android:background="@android:color/transparent"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent" />
+
+    <TextView
+        android:id="@+id/resultsTV"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:textSize="36sp"
+        android:textStyle="bold"
+        android:textColor="@android:color/holo_blue_dark"
+        android:gravity="end"
+        android:padding="8dp"
+        android:ellipsize="start"
+        android:singleLine="true"
+        android:scrollHorizontally="true"
+        app:layout_constraintTop_toBottomOf="@id/workingsTV" />
+
+    <!-- Calculator Buttons Grid -->
+    <GridLayout
+        android:id="@+id/gridButtons"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:layout_margin="8dp"
+        android:columnCount="4"
+        android:rowCount="5"
+        android:alignmentMode="alignMargins"
+        android:useDefaultMargins="true"
+        app:layout_constraintTop_toBottomOf="@id/resultsTV"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintBottom_toBottomOf="parent">
+
+        <!-- Row 1 -->
+        <Button android:id="@+id/btnC" android:text="C" style="@style/CalcButton" android:onClick="allClearAction"/>
+        <Button android:id="@+id/btnPlusMinus" android:text="±" style="@style/CalcButton" android:onClick="operationAction"/>
+        <Button android:id="@+id/btnPercent" android:text="%" style="@style/CalcButton" android:onClick="operationAction"/>
+        <Button android:id="@+id/btnDivide" android:text="/" style="@style/OperatorButton" android:onClick="operationAction"/>
+
+        <!-- Row 2 -->
+        <Button android:id="@+id/btn7" android:text="7" style="@style/CalcButton" android:onClick="numberAction"/>
+        <Button android:id="@+id/btn8" android:text="8" style="@style/CalcButton" android:onClick="numberAction"/>
+        <Button android:id="@+id/btn9" android:text="9" style="@style/CalcButton" android:onClick="numberAction"/>
+        <Button android:id="@+id/btnMultiply" android:text="x" style="@style/OperatorButton" android:onClick="operationAction"/>
+
+        <!-- Row 3 -->
+        <Button android:id="@+id/btn4" android:text="4" style="@style/CalcButton" android:onClick="numberAction"/>
+        <Button android:id="@+id/btn5" android:text="5" style="@style/CalcButton" android:onClick="numberAction"/>
+        <Button android:id="@+id/btn6" android:text="6" style="@style/CalcButton" android:onClick="numberAction"/>
+        <Button android:id="@+id/btnMinus" android:text="-" style="@style/OperatorButton" android:onClick="operationAction"/>
+
+        <!-- Row 4 -->
+        <Button android:id="@+id/btn1" android:text="1" style="@style/CalcButton" android:onClick="numberAction"/>
+        <Button android:id="@+id/btn2" android:text="2" style="@style/CalcButton" android:onClick="numberAction"/>
+        <Button android:id="@+id/btn3" android:text="3" style="@style/CalcButton" android:onClick="numberAction"/>
+        <Button android:id="@+id/btnPlus" android:text="+" style="@style/OperatorButton" android:onClick="operationAction"/>
+
+        <!-- Row 5 -->
+        <Button android:id="@+id/btn0" android:text="0" style="@style/CalcButton"
+            android:layout_columnSpan="2" android:onClick="numberAction"/>
+        <Button android:id="@+id/btnDot" android:text="." style="@style/CalcButton" android:onClick="numberAction"/>
+        <Button android:id="@+id/btnEquals" android:text="=" style="@style/EqualsButton" android:onClick="equalsAction"/>
+    </GridLayout>
+
+</androidx.constraintlayout.widget.ConstraintLayout>

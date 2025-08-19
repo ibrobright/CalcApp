@@ -1,0 +1,27 @@
+<resources>
+
+    <!-- Normal Calculator Button -->
+    <style name="CalcButton">
+        <item name="android:layout_width">0dp</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_rowWeight">1</item>
+        <item name="android:layout_columnWeight">1</item>
+        <item name="android:textSize">22sp</item>
+        <item name="android:padding">12dp</item>
+        <item name="android:backgroundTint">@android:color/darker_gray</item>
+        <item name="android:textColor">@android:color/black</item>
+    </style>
+
+    <!-- Operator Buttons (+ − × ÷) -->
+    <style name="OperatorButton" parent="CalcButton">
+        <item name="android:backgroundTint">#FF9800</item>
+        <item name="android:textColor">@android:color/white</item>
+    </style>
+
+    <!-- Equals Button (=) -->
+    <style name="EqualsButton" parent="CalcButton">
+        <item name="android:backgroundTint">#4CAF50</item>
+        <item name="android:textColor">@android:color/white</item>
+    </style>
+
+</resources>
